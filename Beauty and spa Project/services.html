@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services - Beauty Parlour & Spa</title>
+
+<!-- Premium Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* Soft Scroll */
+html { scroll-behavior: smooth; }
+
+/* Body & Background */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe1f3, #ffd7fb, #ffeaff);
+    background-size: 300% 300%;
+    animation: bgGradient 15s ease infinite alternate;
+    overflow-x: hidden;
+}
+
+@keyframes bgGradient {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid #ffb7dd;
+    box-shadow: 0 4px 22px #ffb6d977;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+nav a {
+    margin: 0 15px;
+    color: #722048;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 17px;
+    transition: 0.3s;
+}
+nav a:hover {
+    color: #ff008c;
+    text-shadow: 0 0 10px #ff82c6;
+}
+
+/* FLOATING SPARKLES */
+.sparkle {
+    position: absolute;
+    font-size: 32px;
+    opacity: 0.6;
+    animation: float 6s infinite ease-in-out;
+    pointer-events: none;
+}
+@keyframes float {
+    0% { transform: translateY(0); opacity:0.7; }
+    50% { transform: translateY(-40px) scale(1.05); opacity:1; }
+    100% { transform: translateY(0); opacity:0.7; }
+}
+
+/* HERO SECTION */
+.hero {
+    background-image: url('https://images.unsplash.com/photo-1600431521340-491eca880813');
+    background-size: cover;
+    background-attachment: fixed;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 60px;
+    font-weight: 700;
+    text-shadow: 0 0 25px #d40073;
+    letter-spacing: 2px;
+    border-bottom: 5px solid #ff91c8;
+    animation: fadeHero 1.5s ease-out;
+}
+
+@keyframes fadeHero {
+    from { opacity: 0; transform: scale(1.05); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* SERVICES SECTION */
+.services-container {
+    padding: 80px 40px;
+    position: relative;
+}
+
+.services-title {
+    text-align: center;
+    font-size: 42px;
+    font-weight: 700;
+    color: #ff2e93;
+    margin-bottom: 60px;
+    text-shadow: 0 0 15px #ff9ed0;
+}
+
+/* Services Cards Grid */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background: rgba(255,255,255,0.45);
+    backdrop-filter: blur(15px);
+    border-radius: 25px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(255, 158, 208, 0.5);
+    transition: all 0.5s ease;
+    transform: translateY(0) scale(0.95);
+}
+.service-card img {
+    width: 100%;
+    border-radius: 20px;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+.service-card:hover {
+    transform: translateY(-15px) scale(1.05);
+    box-shadow: 0 0 60px #ff9ed0;
+}
+.service-card:hover img {
+    transform: scale(1.08) rotate(1deg);
+    box-shadow: 0 0 40px #ff2e93;
+}
+
+.service-card h3 {
+    margin-top: 20px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #ff2e93;
+    text-shadow: 0 0 8px #ff82c6;
+}
+.service-card p {
+    margin-top: 12px;
+    font-size: 16px;
+    color: #722048;
+    line-height: 1.6;
+}
+
+/* Footer */
+footer {
+    background: #ffb6d9;
+    padding: 20px;
+    text-align: center;
+    color: white;
+    margin-top: 40px;
+    box-shadow: 0 -4px 15px #ffc3e3;
+    font-weight: 600;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .services-title { font-size: 32px; margin-bottom: 40px; }
+    .service-card { padding: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating Sparkles -->
+<div class="sparkle" style="top: 100px; left: 50px;">✨</div>
+<div class="sparkle" style="top: 300px; right: 50px; animation-delay:1s;">🌸</div>
+<div class="sparkle" style="bottom: 120px; left: 150px; animation-delay:2s;">💖</div>
+
+<nav>
+    <div style="font-size:26px; font-weight:700;">🌸 Beauty Parlour & Spa</div>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="book.html">Book Session</a>
+        <a href="reach.html">Reach Us</a>
+    </div>
+</nav>
+
+<div class="hero">Our Services</div>
+
+<div class="services-container">
+    <h2 class="services-title">Premium Services</h2>
+    <div class="services-grid">
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1761718209793-cb6d348831e0?w=500&auto=format&fit=crop&q=60" alt="Facial Glow">
+            <h3>Facial Glow ✨</h3>
+            <p>Radiant skin with world-class facial treatments using premium products.</p>
+        </div>
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1610992015762-45dca7fa3a85?w=500&auto=format&fit=crop&q=60" alt="Nail Spa">
+            <h3>Nail Spa 💅</h3>
+            <p>Luxury nail care & designs that redefine elegance and perfection.</p>
+        </div>
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1571454870646-86bf1e5b25ae?w=500&auto=format&fit=crop&q=60" alt="Hair Spa">
+            <h3>Hair Spa 🌺</h3>
+            <p>Nourish your hair with deep treatments that bring shine, softness & ultimate care.</p>
+        </div>
+        
+    </div>
+</div>
+
+<footer>© Beauty Parlour & Spa</footer>
+
+</body>
+</html>

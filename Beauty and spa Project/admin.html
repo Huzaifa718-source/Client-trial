@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - View Bookings</title>
+
+
+    
+    <style>
+        body { margin: 0; font-family: Arial; background: #fff7fc; }
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px; background: #ffb6d9; color: white;
+        }
+        nav a { margin: 0 15px; color: white; text-decoration: none; font-weight: bold; }
+
+        table {
+            width: 90%; margin: 40px auto; border-collapse: collapse; 
+            background: white; box-shadow: 0 0 12px #ffc3e3; border-radius: 10px;
+        }
+        th, td {
+            padding: 15px; border-bottom: 1px solid #ffccdf; text-align: center;
+        }
+        th { background: #ff4fa1; color: white; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div style="font-size:24px;">🌸 Admin Panel</div>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="book.html">Book Session</a>
+        <a href="admin.html">Admin</a>
+    </div>
+</nav>
+
+<h2 style="text-align:center; margin-top: 20px;">All Booked Sessions</h2>
+
+<table>
+    <thead>
+    <tr>
+    <th>Name</th>
+    <th>Phone</th>
+    <th>Service</th>
+    <th>Date</th>
+    <th>Completed</th>
+    <th>Mark normal</th>
+    <th>Action</th>
+</tr>
+
+</thead>
+
+    <tbody id="data"></tbody>
+</table>
+
+<script>
+function loadBookings() {
+    let bookings = JSON.parse(localStorage.getItem("bookings") || "[]");
+
+    let html = "";
+    bookings.forEach((b, i) => {
+        let rowColor = b.completed ? "style='background:#d4ffd4;'" : "";  // Green if completed
+
+        html += `
+    <tr ${rowColor}>
+        <td>${b.name}</td>
+        <td>${b.phone}</td>
+        <td>${b.service}</td>
+        <td>${b.date}</td>
+
+        <td>
+            <button onclick="markCompleted(${i})"
+                style="padding:6px 12px; background:#33bb55; border:none; color:white; border-radius:6px; cursor:pointer;">
+                Completed
+            </button>
+        </td>
+
+        <td>
+            <button onclick="markNormal(${i})"
+                style="padding:6px 12px; background:#5555ff; border:none; color:white; border-radius:6px; cursor:pointer;">
+                Mark Normal
+            </button>
+        </td>
+
+        <td>
+            <button onclick="deleteBooking(${i})" 
+                style="padding:6px 12px; background:#ff4fa1; border:none; color:white; border-radius:6px; cursor:pointer;">
+                Delete
+            </button>
+        </td>
+    </tr>
+`;
+
+    });
+
+    document.getElementById("data").innerHTML = html;
+}
+
+function markCompleted(index) {
+    // First confirmation
+    if (!confirm("Are you sure you want to mark this order as completed?")) {
+        return;
+    }
+
+    // Second confirmation
+    if (!confirm("Do you really want to mark this as completed?")) {
+        return;
+    }
+
+    let bookings = JSON.parse(localStorage.getItem("bookings") || "[]");
+
+    bookings[index].completed = true; // Set completed flag
+
+    localStorage.setItem("bookings", JSON.stringify(bookings));
+
+    loadBookings(); // Refresh the table
+}
+
+function deleteBooking(index) {
+    if (!confirm("Are you sure you want to delete this order?")) {
+        return;
+    }
+    if (!confirm("Do you really want to delete this permanently?")) {
+        return;
+    }
+
+    let bookings = JSON.parse(localStorage.getItem("bookings") || "[]");
+
+    bookings.splice(index, 1);
+
+    localStorage.setItem("bookings", JSON.stringify(bookings));
+
+    loadBookings();
+}
+
+// Load bookings on page open
+loadBookings();
+</script>
+
+
+
+<script>
+function markCompleted(index) {
+    for (let i = 1; i <= 3; i++) {
+        if (!confirm("Mark as COMPLETED? (" + i + "/3)")) {
+            alert("Action cancelled.");
+            return;
+        }
+    }
+    let bookings = JSON.parse(localStorage.getItem("bookings") || "[]");
+    bookings[index].completed = true;
+    localStorage.setItem("bookings", JSON.stringify(bookings));
+    loadBookings();
+}
+
+function markNormal(index) {
+    for (let i = 1; i <= 3; i++) {
+        if (!confirm("Mark as NORMAL? (" + i + "/3)")) {
+            alert("Action cancelled.");
+            return;
+        }
+    }
+    let bookings = JSON.parse(localStorage.getItem("bookings") || "[]");
+    bookings[index].completed = false;
+    localStorage.setItem("bookings", JSON.stringify(bookings));
+    loadBookings();
+}
+</script>
+
+
+
+
+
+
+
+</body>
+</html>

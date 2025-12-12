@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reach Us - Beauty Parlour & Spa</title>
+
+    <!-- Premium Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffe1f3, #ffd7fb, #ffeaff);
+            background-size: 300% 300%;
+            animation: bgMove 12s infinite alternate ease-in-out;
+            overflow-x: hidden;
+        }
+
+        @keyframes bgMove {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        /* NAVBAR */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 18px 40px;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid #ffb7dd;
+            box-shadow: 0 4px 22px #ffb6d977;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav a {
+            margin: 0 15px;
+            color: #722048;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 17px;
+            transition: 0.3s;
+        }
+        nav a:hover {
+            color: #ff008c;
+            text-shadow: 0 0 10px #ff82c6;
+        }
+
+        /* FLOATING SPARKLES */
+        .sparkle {
+            position: absolute;
+            font-size: 32px;
+            opacity: 0.6;
+            animation: float 6s infinite ease-in-out;
+            pointer-events: none;
+        }
+        @keyframes float {
+            0% { transform: translateY(0); opacity: 0.7; }
+            50% { transform: translateY(-35px); opacity: 1; }
+            100% { transform: translateY(0); opacity: 0.7; }
+        }
+
+        /* CONTACT BOX */
+        .box {
+            width: 80%;
+            margin: 60px auto;
+            background: rgba(255,255,255,0.55);
+            padding: 45px;
+            border-radius: 25px;
+            box-shadow: 0 0 35px #ffbde6;
+            backdrop-filter: blur(12px);
+            font-size: 20px;
+            line-height: 1.9;
+            animation: fadeUp 1.2s ease-in-out;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #ff2e93;
+            font-size: 34px;
+            position: relative;
+            font-weight: 700;
+        }
+        h2::after {
+            content: "";
+            position: absolute;
+            left: 0; bottom: -5px;
+            width: 100px; height: 4px;
+            background: #ff2e93;
+            border-radius: 5px;
+            animation: widen 1.5s ease;
+        }
+        @keyframes widen {
+            from { width: 0px; }
+            to { width: 100px; }
+        }
+
+        /* Contact Lines */
+        .line {
+            padding: 12px 15px;
+            border-radius: 15px;
+            margin: 12px 0;
+            transition: 0.4s;
+            background: rgba(255,255,255,0.3);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 10px #ffc3e3;
+        }
+        .line:hover {
+            background: rgba(255,192,221,0.5);
+            box-shadow: 0 0 20px #ff82c6;
+            transform: translateY(-5px);
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- Floating Sparkles -->
+<div class="sparkle" style="top: 100px; left: 40px;">✨</div>
+<div class="sparkle" style="top: 350px; right: 80px; animation-delay: 1s;">🌸</div>
+<div class="sparkle" style="bottom: 120px; left: 150px; animation-delay: 2s;">📍</div>
+
+<nav>
+    <div style="font-size:26px; font-weight:700;">🌸 Beauty Parlour & Spa</div>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="book.html">Book Session</a>
+        <a href="reach.html">Reach Us</a>
+    </div>
+</nav>
+
+<div class="box">
+    <h2>Reach Us</h2>
+
+    <div class="line">📍 <b>Address:</b> 22, MG Road, Bengaluru, Karnataka</div>
+    <div class="line">📞 <b>Phone:</b> +91 98765 43210</div>
+    <div class="line">📧 <b>Email:</b> beautyspa@gmail.com</div>
+    <div class="line">🕒 <b>Working Hours:</b> 10:00 AM – 8:00 PM (Mon–Sun)</div>
+</div>
+
+</body>
+</html>
